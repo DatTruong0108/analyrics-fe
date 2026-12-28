@@ -149,7 +149,7 @@ export default function HomeContainer() {
                                     className="w-full h-px bg-linear-gradient-to-r from-transparent via-zinc-900 to-transparent my-8"
                                 />
 
-                                <TrendingSection onSongClick={handleAnalyze} />
+                                <TrendingSection />
                             </motion.div>
                         ) : (
                             <motion.div
