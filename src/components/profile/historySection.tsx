@@ -7,8 +7,8 @@ import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* Application Package */
-import SongCard from "@/components/dashboard/songCard";
 import SongCardSkeleton from "@/components/dashboard/songCardSkeleton";
+import SongLink from "@/components/dashboard/songLink";
 import { ApiError, isAbortError } from "@/lib/api";
 import { EASE_OUT, EXIT_TRANSITION, gridItemTransition } from "@/lib/motion";
 import { MAX_HISTORY_PAGE_LIMIT, fetchHistory, removeHistoryItem } from "@/lib/profile-api";
@@ -307,25 +307,10 @@ export default function HistorySection() {
                                             className="relative"
                                         >
                                             {/*
-                                                A real link to the song's own page, so it is keyboard-,
-                                                middle-click- and share-friendly. The page reads the
-                                                cached analysis — never a new AI call.
-
                                                 Blocked while deleting: opening the analysis records a
                                                 view, which would put the song straight back in history.
                                             */}
-                                            <Link
-                                                href={`/song/${encodeURIComponent(item.id)}`}
-                                                onClick={(event) => {
-                                                    if (isDeleting) event.preventDefault();
-                                                }}
-                                                aria-disabled={isDeleting}
-                                                tabIndex={isDeleting ? -1 : undefined}
-                                                aria-label={`Xem bản phân tích ${item.title} - ${item.artist}`}
-                                                className={`block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-white/40 transition-opacity ${isDeleting ? "opacity-50 pointer-events-none" : ""}`}
-                                            >
-                                                <SongCard song={item} showArrow={false} />
-                                            </Link>
+                                            <SongLink song={item} showArrow={false} isDisabled={isDeleting} />
 
                                             {/*
                                                 Sits in the card's trailing slot, where other lists show the

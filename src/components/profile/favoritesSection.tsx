@@ -7,8 +7,8 @@ import { Icon } from "@iconify/react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* Application Package */
-import SongCard from "@/components/dashboard/songCard";
 import SongCardSkeleton from "@/components/dashboard/songCardSkeleton";
+import SongLink from "@/components/dashboard/songLink";
 import { ApiError, isAbortError } from "@/lib/api";
 import { EASE_OUT, gridItemTransition } from "@/lib/motion";
 import { fetchFavorites } from "@/lib/favorites-api";
@@ -197,14 +197,7 @@ export default function FavoritesSection() {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={gridItemTransition(index, PAGE_SIZE)}
                                 >
-                                    {/* The song's own page, which reads the cached analysis. */}
-                                    <Link
-                                        href={`/song/${encodeURIComponent(item.id)}`}
-                                        aria-label={`Xem bản phân tích ${item.title} - ${item.artist}`}
-                                        className="block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                                    >
-                                        <SongCard song={item} />
-                                    </Link>
+                                    <SongLink song={item} />
                                 </motion.li>
                             ))}
 

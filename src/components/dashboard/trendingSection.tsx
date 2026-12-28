@@ -5,19 +5,15 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 /* Application Package */
-import SongCard from "./songCard";
 import SongCardSkeleton from "./songCardSkeleton";
+import SongLink from "./songLink";
 import { apiFetch } from "@/lib/api";
 import { ISongMetadata } from "@/types/dashboard/song.interface";
 import { EASE_OUT, fadeInUp, gridItemTransition, staggerContainer } from "@/lib/motion";
 
-interface TrendingSectionProps {
-    onSongClick: (song: ISongMetadata) => void;
-}
-
 const LIMIT = 6;
 
-export default function TrendingSection({ onSongClick }: TrendingSectionProps) {
+export default function TrendingSection() {
     const [songs, setSongs] = useState<ISongMetadata[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [offset, setOffset] = useState<number>(0);
@@ -107,9 +103,8 @@ export default function TrendingSection({ onSongClick }: TrendingSectionProps) {
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={gridItemTransition(index, LIMIT)}
-                                onClick={() => onSongClick(song)}
                             >
-                                <SongCard song={song} />
+                                <SongLink song={song} />
                             </motion.div>
                         ))
                     )}
